@@ -25,9 +25,6 @@ This section is intentionally short and scannable. Each platform has its own ind
 ## Threat Models
 - Threat model index: [threat-models/](threat-models/)
 
-## CI/CD Security Demos
-- Companion repo: https://github.com/efeberktnci/appsec-tools-demo
-
 ## Quick Start (Add a new write-up)
 1. Open the relevant platform index under [writeups/](writeups/).
 2. Add the completed lab or module in its platform folder:
@@ -40,10 +37,7 @@ This section is intentionally short and scannable. Each platform has its own ind
 
 ## Folder Structure
 - [writeups/](writeups/) PortSwigger + other lab write-ups
-- `reports/` Juice Shop reports and findings (Planned)
 - [threat-models/](threat-models/) Threat model documents
-- [checklists/](checklists/) Code review checklists
-- [ci-cd-demo/](ci-cd-demo/) CI/CD security demo artifacts
 - [templates/](templates/) Copy/paste templates
 
 ## Legal / Ethics
