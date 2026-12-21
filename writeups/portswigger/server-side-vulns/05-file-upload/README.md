@@ -1,4 +1,4 @@
-# File upload vulnerabilities � Index (PortSwigger)
+# File upload vulnerabilities — Index (PortSwigger)
 
 ![Track: AppSec](https://img.shields.io/badge/Track-AppSec-0B7285?style=for-the-badge)
 ![Platform: PortSwigger](https://img.shields.io/badge/Platform-PortSwigger-1C7ED6?style=for-the-badge)

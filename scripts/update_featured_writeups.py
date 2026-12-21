@@ -117,16 +117,17 @@ def main():
 
     index = LABS / "README.md"
     content = index.read_text(encoding="utf-8")
-    replacement = "- [Starting Point](Starting_Point/)\n"
-    for tier, (label, _) in TIERS.items():
-        replacement += f"  - [{label}](Starting_Point/{tier}/)\n"
-    content, count = re.subn(
-        r"(?<=# Hack The Box Labs\n\n)(?:- \[[^\n]+\n)*",
-        lambda _: replacement, content, count=1,
-    )
-    if count != 1:
-        raise RuntimeError("Could not find HTB Labs README")
-    write_if_changed(index, content)
+    if content.strip():  # an empty Labs README is left empty
+        replacement = "- [Starting Point](Starting_Point/)\n"
+        for tier, (label, _) in TIERS.items():
+            replacement += f"  - [{label}](Starting_Point/{tier}/)\n"
+        content, count = re.subn(
+            r"(?<=# Hack The Box Labs\n\n)(?: *- \[[^\n]+\n)*",
+            lambda _: replacement, content, count=1,
+        )
+        if count != 1:
+            raise RuntimeError("Could not find HTB Labs README")
+        write_if_changed(index, content)
 
     index = STARTING_POINT / "README.md"
     content = index.read_text(encoding="utf-8")
@@ -136,7 +137,7 @@ def main():
         replacement += f"- [{label}]({tier}/)\n"
         replacement += "".join(f"  - [{p.parent.name}]({tier}/{p.parent.name}/)\n" for p in tier_paths)
     content, count = re.subn(
-        r"(?<=# Hack The Box Starting Point\n\n)(?:(?: {0,})- \[[^\n]+\n)*",
+        r"(?<=# Hack The Box Starting Point\n\n)(?: *- \[[^\n]+\n)*",
         lambda _: replacement, content, count=1,
     )
     if count != 1:

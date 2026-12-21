@@ -1,4 +1,4 @@
-﻿![Track](https://img.shields.io/static/v1?label=TRACK&message=APPSEC&color=0B7285&style=for-the-badge)
+![Track](https://img.shields.io/static/v1?label=TRACK&message=APPSEC&color=0B7285&style=for-the-badge)
 ![Focus](https://img.shields.io/static/v1?label=FOCUS&message=TRYHACKME&color=1D4ED8&style=for-the-badge)
 ![Path](https://img.shields.io/static/v1?label=PATH&message=CYBER%20SECURITY%20101&color=7C3AED&style=for-the-badge)
 ![Module](https://img.shields.io/static/v1?label=MODULE&message=M3-01&color=E67700&style=for-the-badge)
@@ -9,106 +9,106 @@
 Room link: https://tryhackme.com/room/windowsfundamentals1xbx
 
 ## Executive Summary
-- Bu room, Windows ortamını “kullanıcı arayüzü” seviyesinden çıkarıp güvenlik bakışıyla okuma becerisine çeviriyor.
-- Ekran görüntülerinde özellikle edition farkları, sistem bileşenleri, dosya hiyerarşisi, kullanıcı/izin modeli ve yerleşik güvenlik mekanizmaları adım adım oturtuluyor.
-- Pratik tarafta amaç yalnızca cevap bulmak değil; hangi Windows bileşeninin hangi güvenlik riskini azalttığını bağlamıyla anlamak.
+- This room moves Windows from a "user interface" to an environment you can read from a security perspective.
+- The screenshots work step by step through edition differences, system components, the file hierarchy, the user/permission model, and built-in security mechanisms.
+- In practice, the aim is not only to find answers but to understand which Windows component reduces which security risk.
 
 ## Evidence + Screenshot-based Analysis
 
-### 1) Windows editions ve sürüm evrimi
+### 1) Windows editions and version history
 ![01](assets/M3-01-01.png)
-Bu görselde tarihsel akışla birlikte Windows sürümlerinin neden değiştiği anlatılıyor: uyumluluk, güvenlik, kurumsal ihtiyaçlar ve destek ömrü. Özellikle Home/Pro ayrımı vurgusu AppSec açısından kritik; çünkü disk şifreleme gibi güvenlik özellikleri edition’a göre değişebiliyor. Buradaki ana fikir, “işletim sistemi sürümü”nün yalnızca estetik fark değil, doğrudan güvenlik yeteneği farkı olduğudur.
+This screenshot uses the historical timeline to explain why Windows versions change: compatibility, security, enterprise needs, and support lifetime. The Home/Pro distinction is especially important for security because features such as disk encryption can differ between editions. The main idea is that the operating system version is not a cosmetic difference; it is a difference in security capability.
 
-### 2) Windows arayüzü ve temel gezinme mantığı
+### 2) The Windows interface and basic navigation
 ![02](assets/M3-01-02.png)
-Bu ekran Windows masaüstü, Start menüsü, taskbar ve hızlı erişim alışkanlığını temel seviyede oturtuyor. Güvenlik çalışırken bu gezinme çok önemlidir çünkü Event Viewer, Services, System Information, Windows Security gibi araçlara sürekli bu katmandan erişilir. Yani görseldeki basit UI bilgisi, sonraki savunma ve inceleme adımlarının operasyon kapısıdır.
+This screen covers the Windows desktop, Start menu, taskbar, and quick access. Navigation matters for security work because tools such as Event Viewer, Services, System Information, and Windows Security are all reached through this layer. The simple UI knowledge here is the way into later defence and investigation steps.
 
-### 3) Dosya sistemi temelleri ve Windows klasör yapısı
+### 3) File system basics and the Windows folder structure
 ![03](assets/M3-01-03.png)
-Bu bölümde sürücüler, klasör hiyerarşisi ve özellikle sistem klasörlerinin anlamı netleşiyor. Program dosyalarının, kullanıcı verilerinin ve işletim sistemi çekirdek bileşenlerinin farklı konumlarda tutulması güvenlik için kritik bir ayrımdır. Bu ayrım bilinmeden persistence artefact’larını, kötü amaçlı drop konumlarını veya yanlış yapılandırmaları tespit etmek zorlaşır.
+This section clarifies drives, the folder hierarchy, and the meaning of the system folders. Keeping program files, user data, and core operating system components in separate locations is an important distinction for security. Without it, persistence artefacts, malware drop locations, and misconfigurations are harder to spot.
 
-### 4) System32 / Program Files / Users ayrımı
+### 4) System32 / Program Files / Users
 ![04](assets/M3-01-04.png)
-Görselde öne çıkan konu, “hangi dosya nerede yaşar?” sorusunun cevabıdır. System32 gibi dizinlerin çekirdek işletim sistemi fonksiyonlarıyla ilişkisi, Program Files’ın uygulama katmanını taşıması ve Users altının kullanıcı-özel veri içermesi olay müdahalesinde temel bir zihin haritası sağlar. Şüpheli bir dosyanın bulunduğu yol, çoğu zaman niyet hakkında ilk güçlü ipucudur.
+The main question here is "which file lives where?". Knowing that System32 is tied to core operating system functions, that Program Files holds the application layer, and that Users contains user-specific data gives a basic mental map for incident response. The path of a suspicious file is often the first strong clue about its intent.
 
-### 5) NTFS izin modeli ve dosya erişim kontrolü
+### 5) The NTFS permission model and file access control
 ![05](assets/M3-01-05.png)
-Bu görsel, NTFS permission yaklaşımını pratik düzeyde hissettiriyor: her kullanıcı her şeye erişemez, erişim ACL/izin kuralı ile yönetilir. Kurumsal güvenliğin büyük kısmı bu prensibe dayanır; yanlış izin verilirse veri sızıntısı, privilege abuse ve lateral movement kapısı açılır. Bu nedenle ekran, hem sistem yönetimi hem AppSec zihniyeti için çok değerli bir temel kuruyor.
+This screenshot shows the NTFS permission approach in practice: not every user can access everything, and access is managed through ACLs and permission rules. Much of enterprise security relies on this principle; wrong permissions open the door to data leaks, privilege abuse, and lateral movement. It is a valuable foundation for both system administration and application security.
 
-### 6) Kullanıcı hesapları ve profil yapısı
+### 6) User accounts and profile structure
 ![06](assets/M3-01-06.png)
-Burada lokal kullanıcı hesapları, profil klasörleri ve oturum bağlamı arasındaki ilişki görülüyor. Aynı makinede farklı hesapların ayrı veri alanlarında çalışması izolasyon sağlar; ancak yanlış paylaşımlar veya zayıf parola politikası bu sınırı deldirebilir. Görselin ana mesajı: “kullanıcı modeli” yalnızca login ekranı değil, veri sınırı ve yetki sınırıdır.
+This shows the relationship between local user accounts, profile folders, and the session context. Separate data areas for different accounts on the same machine provide isolation, but poor sharing settings or a weak password policy can break that boundary. The main message is that the user model is not only a login screen; it is a data boundary and a privilege boundary.
 
-### 7) Administrator vs standard user ayrımı
+### 7) Administrator vs standard user
 ![07](assets/M3-01-07.png)
-Bu ekran en kritik Windows güvenlik prensiplerinden birini anlatır: günlük kullanımın admin hesapla yapılmaması. Standard user yaklaşımı saldırı yüzeyini daraltır; zararlı kod çalışsa bile yetki sınırlı kalır. Pratikte en çok yapılan hatalardan biri sürekli yüksek yetkiyle oturum açmaktır; görsel bunu davranışsal güvenlik kuralına dönüştürüyor.
+This screen covers one of the most important Windows security principles: do not use an administrator account for daily work. Using a standard account reduces the attack surface, because malicious code that runs still has limited rights. A very common mistake is staying logged in with high privileges all the time, and this step turns that into a behavioural security rule.
 
-### 8) UAC (User Account Control) davranışı
+### 8) UAC (User Account Control) behaviour
 ![08](assets/M3-01-08.png)
-UAC prompt mantığı burada güvenliğin kullanıcı ile kesiştiği katman olarak görünür. UAC, sessiz yetki yükseltmeyi engelleyip kritik değişikliklerde doğrulama ister; bu yüzden hem teknik hem insan faktörü kontrolüdür. Görselin çıkarımı: pop-up “rahatsızlık” değil, privilege escalation’a karşı aktif frendir.
+The UAC prompt is where security meets the user. UAC prevents silent privilege elevation and asks for confirmation on critical changes, so it is both a technical and a human-factor control. The takeaway is that the pop-up is not an annoyance but an active brake against privilege escalation.
 
-### 9) Settings / Control Panel / yönetim araçları ayrımı
+### 9) Settings, Control Panel, and administrative tools
 ![09](assets/M3-01-09.png)
-Bu ekran Windows yönetim yüzeyinin iki katmanını (modern Settings + klasik yönetim öğeleri) birlikte anlamaya yardımcı olur. Güvenlik ayarları çoğu zaman bu iki dünyaya dağılmıştır; firewall, update, defender, account policy gibi başlıklara doğru yerden gitmek gerekir. Operasyon hızını artıran şey, tam da bu navigasyon netliğidir.
+This screen helps explain the two layers of Windows management: the modern Settings app and the classic management tools. Security settings are often spread across both, so you need to know where to go for the firewall, updates, Defender, and account policy. Clear navigation is what makes this work faster.
 
-### 10) System Information ile envanter doğrulama
+### 10) Verifying inventory with System Information
 ![10](assets/M3-01-10.png)
-Sistem bilgisi ekranları host fingerprinting’in yasal ve iç denetim tarafındaki temelidir: OS sürümü, build, donanım, boot mode, BIOS/UEFI vb. Bu veriler patch stratejisi ve uyumluluk için kullanılır. AppSec ve blue-team tarafında “hangi host ne durumda?” sorusunun ilk resmi cevabı bu tür ekranlardan gelir.
+System information screens are the basis of legitimate host fingerprinting for internal audits: OS version, build, hardware, boot mode, BIOS/UEFI, and so on. This data is used for patch strategy and compliance. For blue teams, the first official answer to "what state is this host in?" comes from screens like these.
 
-### 11) Processes ve Task Manager okuma becerisi
+### 11) Processes and reading Task Manager
 ![11](assets/M3-01-11.png)
-Task Manager görünümü yalnızca performans aracı değil, davranış analizi panelidir. CPU/RAM/IO anomalisi, beklenmedik process adı, parent-child uyumsuzluğu gibi sinyaller ilk alarmı burada verir. Görsel, Windows üzerinde canlı süreç farkındalığının neden temel bir güvenlik becerisi olduğunu pratikte gösteriyor.
+Task Manager is not only a performance tool; it is also a panel for behaviour analysis. CPU, RAM, or I/O anomalies, unexpected process names, and mismatched parent-child relationships often give the first warning here. The screenshot shows in practice why awareness of live processes is a basic security skill on Windows.
 
-### 12) Services katmanı ve arka plan bileşenleri
+### 12) The services layer and background components
 ![12](assets/M3-01-12.png)
-Servisler Windows’un kalıcı çalışan omurgasıdır; güvenlik ürünü, log ajanı, update bileşeni, ağ hizmeti çoğunlukla burada koşar. Bu katman yanlış yapılandırılırsa hem savunma körleşir hem de persistence fırsatı doğar. Görselin kritik mesajı: servis adı, başlangıç tipi ve çalışıp çalışmadığı düzenli kontrol edilmelidir.
+Services are the always-running backbone of Windows: security products, log agents, update components, and network services mostly run here. If this layer is misconfigured, defenders lose visibility and attackers gain a persistence opportunity. The key message is to check service names, startup types, and running state regularly.
 
-### 13) Startup öğeleri ve kalıcılık riski
+### 13) Startup items and persistence risk
 ![13](assets/M3-01-13.png)
-Oturum açılışında otomatik çalışan bileşenler kullanıcı deneyimini etkilediği kadar güvenliği de etkiler. Şüpheli startup girdileri zararlı yazılımların en klasik kalıcılık yöntemlerinden biridir. Bu ekran, “makine yavaş” şikayetinin arkasında bazen güvenlik olayı olabileceğini hatırlatan önemli bir analiz noktasıdır.
+Components that start automatically at login affect security as well as user experience. Suspicious startup entries are one of the classic persistence methods used by malware. This screen is a reminder that a security incident is sometimes behind the complaint "my computer is slow".
 
-### 14) Windows Update ve patch hijyeni
+### 14) Windows Update and patch hygiene
 ![14](assets/M3-01-14.png)
-Bu görsel patching disiplininin doğrudan güvenlik çıktısını anlatır: bilinen açıklar çoğu zaman güncellenmemiş sistemlerde istismar edilir. Update yönetimi yalnızca yeni özellik değil, risk azaltımıdır. Kurumsal pratikte patch gecikmesi saldırı yüzeyini ölçülebilir biçimde büyütür.
+This screenshot shows the direct security value of disciplined patching: known vulnerabilities are often exploited on systems that have not been updated. Update management is not only about new features; it reduces risk. In enterprise practice, delayed patching measurably increases the attack surface.
 
-### 15) Defender/Windows Security bileşenleri
+### 15) Defender/Windows Security components
 ![15](assets/M3-01-15.png)
-Windows Security paneli; threat protection, firewall & network protection ve account/device security gibi koruma katmanlarını birleştirir. Buradaki bütünlük yaklaşımı önemlidir: tek bir kontrole güvenmek yerine katmanlı savunma gerekir. Görsel, host-level savunmanın “bir ürün” değil, birden çok kontrol seti olduğunu güzel özetliyor.
+The Windows Security panel brings together protection layers such as threat protection, firewall and network protection, and account/device security. This combined approach matters because layered defence is needed instead of trust in a single control. The screenshot summarises well that host-level defence is a set of controls, not one product.
 
-### 16) Firewall profilleri (Domain/Private/Public)
+### 16) Firewall profiles (Domain/Private/Public)
 ![16](assets/M3-01-16.png)
-Ağ konumuna göre farklı firewall davranışı, Windows güvenliğinin bağlam-temelli tarafını temsil eder. Kurumsal domainde izin verilen bir şey public ağda kapalı tutulmalıdır. Bu görsel, yanlış profile geçmenin nasıl gereksiz exposure yaratabileceğini ve profile-aware yönetimin neden kritik olduğunu hissettiriyor.
+Different firewall behaviour for different network locations is the context-based side of Windows security. Something allowed on a corporate domain should stay blocked on a public network. This screenshot shows how the wrong profile can create unnecessary exposure and why managing profiles carefully is important.
 
-### 17) Remote access yüzeyi ve RDP farkındalığı
+### 17) Remote access surface and RDP awareness
 ![17](assets/M3-01-17.png)
-Uzak erişim ayarları verimlilik sağlar ama saldırı yüzeyini de büyütür. RDP benzeri servisler açıkken zayıf parola, yanlış ACL veya internetten doğrudan erişim riskleri hızla yükselir. Görsel, erişilebilirlik ile güvenlik arasındaki dengeyi doğru kurmanın önemini operasyonel seviyede gösteriyor.
+Remote access settings improve productivity but also increase the attack surface. When services such as RDP are open, weak passwords, wrong ACLs, or direct access from the internet quickly raise the risk. The screenshot shows why the balance between accessibility and security has to be set correctly.
 
-### 18) Event logs: olay kaydını okuma kültürü
+### 18) Event logs: learning to read event records
 ![18](assets/M3-01-18.png)
-Windows Event Log, “ne oldu?” sorusunun resmi kaynağıdır. Başarısız oturumlar, servis hataları, policy değişiklikleri ve güvenlik uyarıları bu katmanda kronolojik kanıta dönüşür. Bu ekranın mesajı net: yorum değil kanıt üretmek için log okumayı öğrenmek şarttır.
+The Windows Event Log is the official source for "what happened?". Failed logins, service errors, policy changes, and security warnings become chronological evidence here. The message is clear: to produce evidence rather than opinion, you have to learn to read logs.
 
-### 19) PowerShell / CMD temel yönetim pratikleri
+### 19) Basic administration with PowerShell and CMD
 ![19](assets/M3-01-19.png)
-Komut satırı katmanı, GUI ile görünmeyen pek çok kontrolü hızlı ve tekrarlanabilir şekilde yapmayı sağlar. Güvenlikte standardizasyonun anahtarı çoğu zaman scriptlenebilirliktir. Bu yüzden görseldeki terminal odaklı yaklaşım, hem denetim hızını hem de doğrulama kalitesini artıran bir adım olarak okunmalı.
+The command line makes many checks that are not visible in the GUI fast and repeatable. In security, being able to script something is often the key to standardising it. The terminal-focused approach here should be read as a step that improves both the speed of audits and the quality of verification.
 
-### 20) Dosya/gizlilik özellikleri ve metadata bilinci
+### 20) File attributes, hidden files, and metadata awareness
 ![20](assets/M3-01-20.png)
-Windows’ta dosya özellikleri (hidden/system/readonly vb.) hem kullanım hem güvenlik bağlamı taşır. Saldırganlar bazen görünürlüğü azaltmak için bu bayrakları kötüye kullanır; savunmacı da inceleme sırasında bu göstergeleri kontrol eder. Görsel bu “küçük görünen ama kritik” metadata farkındalığını oturtuyor.
+File attributes on Windows (hidden, system, read-only, and so on) matter for both use and security. Attackers sometimes abuse these flags to reduce visibility, and defenders check them during an investigation. The screenshot builds awareness of metadata that looks minor but is important.
 
-### 21) Güvenlik soruları/quiz akışı ve kavram ölçümü
+### 21) Security questions and concept check
 ![21](assets/M3-01-21.png)
-Bu ekran quiz görünse de asıl değeri, hangi kavramların çekirdek kabul edildiğini göstermesidir: edition farkı, yetki ayrımı, UAC, dosya/izin modeli, güvenlik araçları. Yani room’un öğrenme çıktıları ölçülebilir biçimde kapanıyor. Bu, teoriden uygulamaya geçişte boşluk kalmamasını sağlıyor.
+This screen looks like a quiz, but its real value is that it shows which concepts are considered core: edition differences, privilege separation, UAC, the file/permission model, and security tools. The room's learning outcomes are closed in a measurable way, which helps the move from theory to practice.
 
-### 22) Lab doğrulama ve uygulama adımlarının kapanışı
+### 22) Lab verification and closing the practical steps
 ![22](assets/M3-01-22.png)
-Bu görselde pratik adımların tamamlandığını doğrulayan yapı var. “Doğru cevap” butonu tek başına önemli değil; önemli olan o cevaba giden gözlem zinciri: doğru ekranı açma, doğru güvenlik ayarını bulma, doğru kavramı doğru bağlama oturtma. Bu da gerçek hayatta runbook takibinin mini provasıdır.
+This screenshot confirms that the practical steps were completed. The "correct answer" mark is not important by itself; what matters is the chain of observation that leads to it: opening the right screen, finding the right security setting, and placing the right concept in the right context. It is a small rehearsal for following a runbook in real work.
 
-### 23) Room tamamlanma / final konsolidasyon
+### 23) Room completion and final consolidation
 ![23](assets/M3-01-23.png)
-Final ekranı, teknik olarak bir bitiş gibi görünse de aslında bir başlangıç noktasıdır: artık Windows hostu güvenlik bakışıyla parçalayabilecek temel bir harita oluşmuş olur. Edition, kullanıcı/izin, UAC, update, defender, firewall ve logs birlikte düşünülmeye başlanır. Sonraki odalarda bu temel, saldırı yüzeyi analizi ve savunma kararları için doğrudan kullanılacaktır.
+The final screen looks like an ending but is really a starting point: there is now a basic map for examining a Windows host from a security perspective. Editions, users and permissions, UAC, updates, Defender, the firewall, and logs start to be considered together. Later rooms use this foundation directly for attack surface analysis and defensive decisions.
 
 ## Key Takeaways
-- Windows güvenliği, tek bir ayardan değil birbiriyle bağlı kontrol katmanlarından oluşur.
-- En kritik refleksler: least privilege, düzenli patch, doğru firewall profili, log-first doğrulama.
-- GUI bilgisini terminal ve servis/log gözlemiyle birleştirmek, operasyonel kaliteyi ciddi biçimde artırır.
-- Bu room, Windows’u “kullanıcı sistemi” olmaktan çıkarıp “savunulacak platform” olarak görmeyi öğretir.
+- Windows security is not a single setting; it is a set of connected control layers.
+- The most important habits: least privilege, regular patching, the right firewall profile, and checking logs first.
+- Combining GUI knowledge with terminal, service, and log observation clearly improves operational quality.
+- This room teaches you to see Windows as a platform to defend, not only a system to use.

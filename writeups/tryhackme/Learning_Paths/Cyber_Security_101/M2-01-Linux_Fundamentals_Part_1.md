@@ -17,11 +17,11 @@ Room link: https://tryhackme.com/room/linuxfundamentalspart1
 
 ### 1) Room introduction and learning goals
 ![01](assets/M2-01-01.png)
-This screenshot clearly frames the room scope: Linux fundamentals for beginners using an in-browser machine. The visible bullet points define the exact learning outcomes—run first commands, understand basic filesystem interaction, and get introduced to shell operators. This is important because it sets the progression from concept -> command usage -> practical interpretation, not just memorizing syntax.
+This screenshot clearly frames the room scope: Linux fundamentals for beginners using an in-browser machine. The visible bullet points define the exact learning outcomesâ€”run first commands, understand basic filesystem interaction, and get introduced to shell operators. This is important because it sets the progression from concept -> command usage -> practical interpretation, not just memorizing syntax.
 
 ### 2) Where Linux is used + distributions concept
 ![02](assets/M2-01-02.png)
-The screenshot explains two key ideas: Linux is already everywhere (websites, control systems, POS, infrastructure), and “Linux” is an umbrella family with many distributions. The Ubuntu/Debian mention and server vs desktop distinction show why Linux appears in many operational roles. The practical value here is understanding that command-line habits transfer across distros even if package tools or defaults change.
+The screenshot explains two key ideas: Linux is already everywhere (websites, control systems, POS, infrastructure), and â€œLinuxâ€ is an umbrella family with many distributions. The Ubuntu/Debian mention and server vs desktop distinction show why Linux appears in many operational roles. The practical value here is understanding that command-line habits transfer across distros even if package tools or defaults change.
 
 ### 3) Deploying and accessing the in-browser Linux machine
 ![03](assets/M2-01-03.png)
@@ -33,7 +33,7 @@ Here the room introduces two foundational commands: `echo` for printing values a
 
 ### 5) Filesystem interaction basics: `ls`, `cd`, `cat`, `pwd`
 ![05](assets/M2-01-05.png)
-This screenshot transitions from command syntax to filesystem navigation logic. It defines each command’s role, then demonstrates listing files and reading file contents. The narrative connects discovery (`ls`) to movement (`cd`) and content retrieval (`cat`), which is the exact workflow used in almost every Linux triage or CTF task. It also reinforces that filenames and folder naming give strong clues during fast reconnaissance.
+This screenshot transitions from command syntax to filesystem navigation logic. It defines each commandâ€™s role, then demonstrates listing files and reading file contents. The narrative connects discovery (`ls`) to movement (`cd`) and content retrieval (`cat`), which is the exact workflow used in almost every Linux triage or CTF task. It also reinforces that filenames and folder naming give strong clues during fast reconnaissance.
 
 ### 6) Working directory awareness with `pwd`
 ![06](assets/M2-01-06.png)
@@ -41,7 +41,7 @@ This section emphasizes orientation: knowing *where* you are in the filesystem b
 
 ### 7) Linux challenge checkpoints (command application)
 ![07](assets/M2-01-07.png)
-The quiz block here validates applied command usage rather than theory alone: finding folder counts, locating a file, reading file content, and navigating to a target path. The visible question sequence mirrors a real terminal troubleshooting flow: discover -> inspect -> open -> move. It confirms the room’s command set is being used in combination, not isolation.
+The quiz block here validates applied command usage rather than theory alone: finding folder counts, locating a file, reading file content, and navigating to a target path. The visible question sequence mirrors a real terminal troubleshooting flow: discover -> inspect -> open -> move. It confirms the roomâ€™s command set is being used in combination, not isolation.
 
 ### 8) File discovery using `find`
 ![08](assets/M2-01-08.png)
@@ -57,11 +57,11 @@ This screenshot continues the same `grep` task into the challenge answers. The l
 
 ### 11) Shell operators overview (`&`, `&&`, `>`, `>>`)
 ![11](assets/M2-01-11.png)
-The section introduces execution-flow and redirection operators, with examples that distinguish their behavior: background execution, conditional chaining, overwrite redirection, and append redirection. The screenshot’s progression from operator table to examples is useful because operator misuse is a common beginner error. Understanding these operators is what turns single commands into practical task automation.
+The section introduces execution-flow and redirection operators, with examples that distinguish their behavior: background execution, conditional chaining, overwrite redirection, and append redirection. The screenshotâ€™s progression from operator table to examples is useful because operator misuse is a common beginner error. Understanding these operators is what turns single commands into practical task automation.
 
 ### 12) Operator practice and output behavior verification
 ![12](assets/M2-01-12.png)
-This final practical view validates operator behavior through applied questions: background execution symbol, overwrite vs append file writes, and preserving existing content. The command/output snippets make the difference between `>` and `>>` visually obvious by showing file state after each step. This is an essential habit in terminal work—always verify output effect, not only command syntax.
+This final practical view validates operator behavior through applied questions: background execution symbol, overwrite vs append file writes, and preserving existing content. The command/output snippets make the difference between `>` and `>>` visually obvious by showing file state after each step. This is an essential habit in terminal workâ€”always verify output effect, not only command syntax.
 
 ## Key Takeaways
 - Linux command-line efficiency comes from combining simple commands in sequence.

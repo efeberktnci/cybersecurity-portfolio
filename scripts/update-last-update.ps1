@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 
 function Update-File([string]$path, [string]$date, [bool]$dryRun) {
   $content = Get-Content -Raw -LiteralPath $path
+  if ([string]::IsNullOrEmpty($content)) { return $false }
 
   # Shields.io badge format we use across the repo:
   # ![Last update](https://img.shields.io/badge/Last%20update-YYYY--MM--DD-2F9E44?style=for-the-badge)

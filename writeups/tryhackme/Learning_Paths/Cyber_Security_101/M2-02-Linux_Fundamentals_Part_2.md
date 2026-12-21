@@ -17,11 +17,11 @@ Room link: https://tryhackme.com/room/linuxfundamentalspart2
 
 ### 1) Part 2 scope and progression from Part 1
 ![01](assets/M2-02-01.png)
-This intro screenshot explicitly says Part 2 builds on Part 1 and shifts focus to controlling **remote** Linux terminals, not just local/browser basics. The visible bullets define the path clearly: use flags and arguments, perform richer filesystem actions (copy/move), understand access control, and start with scripts/executables. The structure matters because the room is no longer ìwhat is Linux?î, it is ìhow to operate Linux effectively in realistic workflows.î
+This intro screenshot explicitly says Part 2 builds on Part 1 and shifts focus to controlling **remote** Linux terminals, not just local/browser basics. The visible bullets define the path clearly: use flags and arguments, perform richer filesystem actions (copy/move), understand access control, and start with scripts/executables. The structure matters because the room is no longer ‚Äúwhat is Linux?‚Äù, it is ‚Äúhow to operate Linux effectively in realistic workflows.‚Äù
 
 ### 2) SSH concept and encrypted remote execution
 ![02](assets/M2-02-02.png)
-This screenshot introduces SSH as the central protocol for remote command-line management. The diagram (ìMy Computer -> Internet -> Linux Serverî) and transformed payload in transit visually explain encryption-in-transit: readable input is protected while crossing the network and becomes usable again at destination. It also separates two machines in this room (target Linux machine + AttackBox), preparing you to think in attacker/workstation vs remote target terms, which is core for later security labs.
+This screenshot introduces SSH as the central protocol for remote command-line management. The diagram (‚ÄúMy Computer -> Internet -> Linux Server‚Äù) and transformed payload in transit visually explain encryption-in-transit: readable input is protected while crossing the network and becomes usable again at destination. It also separates two machines in this room (target Linux machine + AttackBox), preparing you to think in attacker/workstation vs remote target terms, which is core for later security labs.
 
 ### 3) Deploying AttackBox and logging in over SSH
 ![03](assets/M2-02-03.png)
@@ -57,16 +57,16 @@ This section introduces permission triads for owner/group/others and maps symbol
 
 ### 10) Common permission sets and `chmod` implications
 ![10](assets/M2-02-10.png)
-The screenshot compares practical permission examples (e.g., 755, 644, 700) and ties them to access outcomes for owner/group/others. It then uses `chmod` in a concrete command to reinforce how policy is enforced. The key takeaway is impact-oriented thinking: permission numbers are not decorationóthey directly define who can read, modify, or execute sensitive files.
+The screenshot compares practical permission examples (e.g., 755, 644, 700) and ties them to access outcomes for owner/group/others. It then uses `chmod` in a concrete command to reinforce how policy is enforced. The key takeaway is impact-oriented thinking: permission numbers are not decoration‚Äîthey directly define who can read, modify, or execute sensitive files.
 
 ### 11) Key Linux directories and operational purpose (`/etc`, `/var`, `/root`, `/tmp`)
 ![11](assets/M2-02-11.png)
 This image explains high-value filesystem locations:
 - `/etc` for configuration and security-relevant files (`passwd`, `shadow`, `sudoers`),
 - `/var` for changing runtime data/logs,
-- `/root` as root userís home,
+- `/root` as root user‚Äôs home,
 - `/tmp` as temporary writable space.
-Itís a strong context map for later triage: knowing *where* classes of data usually live is essential for investigation speed.
+It‚Äôs a strong context map for later triage: knowing *where* classes of data usually live is essential for investigation speed.
 
 ### 12) Directory-concept checkpoint (logs, volatile storage, root home)
 ![12](assets/M2-02-12.png)

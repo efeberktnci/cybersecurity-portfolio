@@ -16,11 +16,11 @@ This opening screenshot frames tcpdump as a terminal-first packet sniffer focuse
 
 ## 2) Option summary and first question checkpoint
 ![02](assets/M5-06-02.png)
-This image consolidates the most-used tcpdump arguments into a quick-reference table and reinforces command memorization through short practical questions. The screenshotís structure shows a training pattern used throughout the room: explain syntax, demonstrate realistic command forms, then validate understanding immediately with answer prompts. From a workflow perspective, this step anchors the learner in ìcommand intentî (what each flag changes in output) before introducing more advanced filter logic.
+This image consolidates the most-used tcpdump arguments into a quick-reference table and reinforces command memorization through short practical questions. The screenshot‚Äôs structure shows a training pattern used throughout the room: explain syntax, demonstrate realistic command forms, then validate understanding immediately with answer prompts. From a workflow perspective, this step anchors the learner in ‚Äúcommand intent‚Äù (what each flag changes in output) before introducing more advanced filter logic.
 
 ## 3) Filtering Expressions: host-level filtering logic
 ![03](assets/M5-06-03.png)
-This section introduces `host`, `src host`, and `dst host` expressions and demonstrates why directionality matters in packet hunting. The screenshot emphasizes that broad host filtering can be noisy, so splitting traffic into source-only or destination-only queries gives cleaner investigative context. The practical side panel and question block indicate the room is training you to translate narrative requirements (ìpackets from Xî vs ìpackets to Yî) into exact BPF expressions, which is critical for fast triage during incident response.
+This section introduces `host`, `src host`, and `dst host` expressions and demonstrates why directionality matters in packet hunting. The screenshot emphasizes that broad host filtering can be noisy, so splitting traffic into source-only or destination-only queries gives cleaner investigative context. The practical side panel and question block indicate the room is training you to translate narrative requirements (‚Äúpackets from X‚Äù vs ‚Äúpackets to Y‚Äù) into exact BPF expressions, which is critical for fast triage during incident response.
 
 ## 4) Port/protocol filtering and boolean composition
 ![04](assets/M5-06-04.png)
@@ -28,11 +28,11 @@ Here the room advances from host-based filters to packet scoping by port and pro
 
 ## 5) Practical filter validation with pcap-based counting
 ![05](assets/M5-06-05.png)
-This screenshot mixes command reference and hands-on validation using an offline capture (`-r traffic.pcap`) plus shell counting pipelines (`wc`). The displayed quiz flow shows that the room expects repeatable, measurable answersónot guessworkóby deriving counts and matching criteria from real packet data. Operationally, this is an important transition from ìknowing syntaxî to ìproving results,î which mirrors how analysts justify findings in tickets and reports.
+This screenshot mixes command reference and hands-on validation using an offline capture (`-r traffic.pcap`) plus shell counting pipelines (`wc`). The displayed quiz flow shows that the room expects repeatable, measurable answers‚Äînot guesswork‚Äîby deriving counts and matching criteria from real packet data. Operationally, this is an important transition from ‚Äúknowing syntax‚Äù to ‚Äúproving results,‚Äù which mirrors how analysts justify findings in tickets and reports.
 
 ## 6) Advanced filtering: packet length and bitwise flag context
 ![06](assets/M5-06-06.png)
-This step introduces advanced BPF capabilities like size-based filtering (`greater` / `less`) and sets up bitwise reasoning for protocol header inspection. The screenshotís examples prepare the learner for flag-level packet selection, where matching raw header bits can isolate very specific traffic behavior. The key concept is that tcpdump filters are not limited to human-readable fieldsóyou can filter directly on low-level packet characteristics when standard selectors are insufficient.
+This step introduces advanced BPF capabilities like size-based filtering (`greater` / `less`) and sets up bitwise reasoning for protocol header inspection. The screenshot‚Äôs examples prepare the learner for flag-level packet selection, where matching raw header bits can isolate very specific traffic behavior. The key concept is that tcpdump filters are not limited to human-readable fields‚Äîyou can filter directly on low-level packet characteristics when standard selectors are insufficient.
 
 ## 7) Header-byte syntax and TCP flag-centric filtering
 ![07](assets/M5-06-07.png)

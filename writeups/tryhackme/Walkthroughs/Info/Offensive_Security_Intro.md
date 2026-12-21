@@ -40,7 +40,7 @@ Room link: https://tryhackme.com/room/offensivesecurityintrokKx12l39
 **Evidence**
 1. `dirb` results show `http://fakebank.thm/bank-transfer` (in addition to `/images`).
 
-![Task 3 - dirb scan](assets/M1-01-01-dirb-scan.png)
+![Task 3 - dirb scan](../../Learning_Paths/Pre_Security/assets/M1-01-01-dirb-scan.png)
 
 **Answer**
 - Other hidden URL: `http://fakebank.thm/bank-transfer`
@@ -57,11 +57,11 @@ Room link: https://tryhackme.com/room/offensivesecurityintrokKx12l39
 **Evidence**
 1. FakeBank `/bank-transfer` page is reachable directly (unlinked).
 
-![Task 4 - bank transfer page](assets/M1-01-02-bank-transfer-page.png)
+![Task 4 - bank transfer page](../../Learning_Paths/Pre_Security/assets/M1-01-02-bank-transfer-page.png)
 
 2. Successful deposit screen.
 
-![Task 4 - completed](assets/M1-01-03-completed.png)
+![Task 4 - completed](../../Learning_Paths/Pre_Security/assets/M1-01-03-completed.png)
 
 
 ## Security Notes (Portfolio layer)

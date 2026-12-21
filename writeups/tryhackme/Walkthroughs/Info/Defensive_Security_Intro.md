@@ -34,7 +34,7 @@ Unlike offensive security, you do not attack systems, instead, you monitor and p
 - Detect and respond to attacks
 
 **Evidence**
-![Task 1 - Think like a Defender](assets/M1-02-01-think-like-a-defender.png)
+![Task 1 - Think like a Defender](../../Learning_Paths/Pre_Security/assets/M1-02-01-think-like-a-defender.png)
 
 ### Task 2 - Detect Suspicious Activity
 Joe is an apprentice SOC analyst on his first solo shift. A moment ago, his monitoring dashboard lit up - something does not look right.
@@ -53,7 +53,7 @@ You will need to:
 - [REDACTED]
 
 **Evidence**
-![Task 2 - Detect suspicious activity](assets/M1-02-02-detect-suspicious-activity.png)
+![Task 2 - Detect suspicious activity](../../Learning_Paths/Pre_Security/assets/M1-02-02-detect-suspicious-activity.png)
 
 ### Task 3 - Identify the Attack
 Joe has spotted suspicious activity, but he still needs to identify what kind of attack is underway.
@@ -84,7 +84,7 @@ You will need to:
 - [REDACTED]
 
 **Evidence**
-![Task 4 - Stop the attack](assets/M1-02-03-stop-the-attack.png)
+![Task 4 - Stop the attack](../../Learning_Paths/Pre_Security/assets/M1-02-03-stop-the-attack.png)
 
 ## Security Notes (Portfolio layer)
 

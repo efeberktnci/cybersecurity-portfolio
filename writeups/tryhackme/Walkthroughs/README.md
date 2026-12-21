@@ -2,39 +2,14 @@
 
 # Walkthroughs
 
-## Info Walkthroughs
+## Info
 
-- Exploitation
-- Linux
-- Miscellaneous
-- Networking
-- Web
-- Windows
-
-## Easy Walkthroughs
-
-- Active Directory
-- Containerisation
-- Cryptography
-- Cyber Threat Intelligence
-- Defensive Security
-- Digital Forensics and Incident Response
-- Enumeration
-- Exploitation
-- Fundamentals
-- Malware Analysis
-- Networking
-- Offensive Security
-- Scripting and Programming
-- Web
-- Windows
-
-## Medium Walkthroughs
-
-- Cyber Threat Intelligence
-- Defensive Security
-- Exploitation
-- Networking
-- Scripting and Programming
-- Web
-- Windows
+- [Careers in Cyber](Info/Careers_in_Cyber.md)
+- [Defensive Security Intro](Info/Defensive_Security_Intro.md)
+- [Extending Your Network](Info/Extending_Your_Network.md)
+- [Intro to LAN](Info/Intro_to_LAN.md)
+- [Mystery Chest](Info/Mystery_Chest.md)
+- [Offensive Security Intro](Info/Offensive_Security_Intro.md)
+- [OSI Model](Info/OSI_Model.md)
+- [Packets and Frames](Info/Packets_and_Frames.md)
+- [What is Networking](Info/What_is_Networking.md)
